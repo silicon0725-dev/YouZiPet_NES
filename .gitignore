@@ -1,0 +1,8 @@
+target/
+output/
+dist/
+__pycache__/
+*.pyc
+*.tmp
+*.rgba
+layers.txt
