@@ -920,6 +920,7 @@ def theme_ink(dark):
 
 def theme_css(dark):
     ink = theme_ink(dark)
+    radius = 12
     bg, panel, hover, border, mint, focus, shadow, stage = (
         ('#292821', '#39372d', '#254d45', '#5c5644', '#61dfcc', '#ffdb71', '#15665d', '#333428') if dark else
         ('#f8f8f0', '#fffdf5', '#e6f9f6', '#e1d7be', '#13877c', '#ce9116', '#118076', '#f1efd9'))
@@ -932,7 +933,7 @@ def theme_css(dark):
     #nes-wardrobe headerbar {{ background-image: none; background-color: {panel};
                                color: {ink}; border-color: {border}; }}
     #nes-wardrobe headerbar button {{ color: {ink}; -gtk-icon-shadow: none; }}
-    #nes-wardrobe checkbutton check {{ border-radius: 6px; border-color: {border}; }}
+    #nes-wardrobe checkbutton check {{ border-radius: {radius}px; border-color: {border}; }}
     #nes-wardrobe checkbutton check:checked {{ background-image: none; background-color: {mint};
                                              color: {bg}; border-color: {mint}; }}
     #nes-wardrobe, #nes-wardrobe button, #nes-wardrobe entry, #wardrobe-preview {{
@@ -941,16 +942,17 @@ def theme_css(dark):
     }}
     #nes-wardrobe button, #nes-wardrobe entry {{
         background-image: none; background-color: {panel}; color: {ink};
-        border-color: {border}; border-radius: 50px; box-shadow: none; text-shadow: none;
+        border-color: {border}; border-radius: {radius}px; box-shadow: none; text-shadow: none;
     }}
     #nes-wardrobe button:hover, #nes-wardrobe button:checked {{
         background-color: {hover}; border-color: {mint};
     }}
-    #wardrobe-preview {{ background-color: {stage}; border-radius: 20px; }}
+    #wardrobe-parts-scroll, #wardrobe-parts-scroll viewport {{ background-color: {bg}; }}
+    #wardrobe-preview {{ background-color: {stage}; border-radius: {radius}px; }}
     #wardrobe-part, #wardrobe-part flowboxchild {{ background-color: {bg}; padding: 0; }}
-    #wardrobe-part button {{ padding: 4px 6px; border-radius: 14px; border: 2px solid {border}; }}
+    #wardrobe-part button {{ padding: 4px 6px; border-radius: {radius}px; border: 2px solid {border}; }}
     #nes-wardrobe button.swatch {{ min-width: 22px; min-height: 24px;
-                                  padding: 2px 3px; border: 2px solid {border}; border-radius: 12px; }}
+                                  padding: 2px 3px; border: 2px solid {border}; border-radius: {radius}px; }}
     #wardrobe-part button:checked, #nes-wardrobe button.swatch:checked {{
         border-color: {mint}; background-color: {hover}; box-shadow: inset 0 0 0 1px {mint};
     }}
@@ -961,17 +963,17 @@ def theme_css(dark):
     #nes-wardrobe button.commit:active {{ background-color: #16b6a8; box-shadow: 0 1px 0 {shadow}; }}
     #nes-wardrobe button.commit label {{ color: #173c34; }}
 
-    menu.island-popup {{ background: {panel}; color: {ink}; border: 1px solid {border}; border-radius: 12px; padding: 4px; }}
-    menu.island-popup menuitem {{ background: {panel}; color: {ink}; border-radius: 8px; padding: 7px 10px; }}
+    menu.island-popup {{ background: {panel}; color: {ink}; border: 1px solid {border}; border-radius: {radius}px; padding: 4px; }}
+    menu.island-popup menuitem {{ background: {panel}; color: {ink}; border-radius: {radius}px; padding: 7px 10px; }}
     menu.island-popup menuitem:hover {{ background: {hover}; }}
     popover.island-popup treeview {{ background: {panel}; color: {ink}; }}
     popover.island-popup treeview:selected {{ background: {hover}; color: {ink}; }}
     /* Compact scrollable menus for keyboard, touch and tablet screens. */
     .island-combo, .island-popup {{ font-family: "Nunito", "Noto Sans CJK SC", "Source Han Sans SC", "WenQuanYi Micro Hei", sans-serif; }}
     .island-combo label, .island-popup label {{ color: {ink}; }}
-    popover.island-popup {{ background: {panel}; border: 1px solid {border}; border-radius: 14px; padding: 3px; color: {ink}; box-shadow: 0 3px 9px rgba(48, 37, 20, 0.15); }}
+    popover.island-popup {{ background: {panel}; border: 1px solid {border}; border-radius: {radius}px; padding: 3px; color: {ink}; box-shadow: 0 3px 9px rgba(48, 37, 20, 0.15); }}
     popover.island-popup scrolledwindow, popover.island-popup list {{ background: {panel}; color: {ink}; }}
-    popover.island-popup row {{ background: {panel}; color: {ink}; border-radius: 10px; min-height: 28px; }}
+    popover.island-popup row {{ background: {panel}; color: {ink}; border-radius: {radius}px; min-height: 28px; }}
     popover.island-popup row:hover, popover.island-popup row:selected {{ background: {hover}; color: {ink}; }}
     .island-check {{ color: {mint}; opacity: 0; }}
     popover.island-popup row:selected .island-check {{ opacity: 1; }}
@@ -982,7 +984,7 @@ def theme_css(dark):
         font-family: "Nunito", "Noto Sans CJK SC", "Source Han Sans SC", "WenQuanYi Micro Hei", sans-serif;
     }}
     #nes-wardrobe combobox button, .island-studio button.island-drop, #nes-wardrobe button.island-drop {{
-        background: {panel}; color: {ink}; border: 1px solid {border}; border-radius: 15px;
+        background: {panel}; color: {ink}; border: 1px solid {border}; border-radius: {radius}px;
         padding: 4px 10px; min-height: 22px; text-shadow: none;
         box-shadow: 0 2px 0 alpha({border}, 0.45);
         transition: background-color 140ms ease-out, border-color 140ms ease-out, box-shadow 140ms ease-out;
@@ -1231,6 +1233,7 @@ def _open_wardrobe(root, saved, *, show_pipe=None, handoff=None, scratch=None):
     settings_panel.pack_start(Gtk.Label(label=tr('界面语言'), xalign=0), False, False, 0)
     settings_panel.pack_start(languages, False, False, 0)
     settings_popover.add(settings_panel)
+    settings_panel.show_all()
     settings_menu.set_popover(settings_popover)
     toolbar.pack_end(settings_menu, False, False, 0)
     box.pack_start(toolbar, False, False, 0)
@@ -1269,6 +1272,7 @@ def _open_wardrobe(root, saved, *, show_pipe=None, handoff=None, scratch=None):
     studio.pack_start(browser, True, True, 0)
     browser.pack_start(category, False, False, 0)
     scroll = Gtk.ScrolledWindow()
+    scroll.set_name('wardrobe-parts-scroll')
     scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
     scroll.set_min_content_width(168)
     browser.pack_start(scroll, True, True, 0)
@@ -1516,6 +1520,7 @@ def _open_wardrobe(root, saved, *, show_pipe=None, handoff=None, scratch=None):
     more_panel.pack_start(Gtk.Separator(orientation=Gtk.Orientation.HORIZONTAL), False, False, 2)
     more_panel.pack_start(create, False, False, 0)
     more_popover.add(more_panel)
+    more_panel.show_all()
     more.set_popover(more_popover)
     buttons.pack_start(random_button, True, True, 0)
     buttons.pack_start(undo_button, True, True, 0)

@@ -8,6 +8,8 @@
 
 衣橱及音乐与音效、Meme、部件编辑工具采用统一的可滚动下拉菜单。少量选项按内容收缩，长列表默认最高 320px，并受当前显示器工作区高度的 45% 限制；支持明暗主题、选中标记和键盘选择。修复旧菜单的黑条、过高弹窗、大块空白与过窄文字显示。
 
+0.1.3 修复「设置」和「更多操作」弹窗内容空白、服饰列表底部出现黑块的问题，并统一衣橱的 GTK 圆角为 12px。
+
 0.1.2 将桌宠工具栏精简为衣橱、投喂、跳舞和站立。衣橱的导入、导出、清空和创作工具移至「更多操作」，主题和语言移至「设置」。
 
 **语言 / 言語 / Language**：在衣橱顶部的「设置」中选择简体中文、日本語或 English，退出并重新启动桌宠后生效。默认简体中文。语言设置与装扮分开保存；素材名称和用户预设名称保留原文。可用环境变量 `YOUZIPET_LANG=zh|ja|en` 临时覆盖启动语言。当前仅支持内置语言，尚无外部语言包导入功能。
@@ -20,16 +22,16 @@
 
 基于 NES 的 Linux 桌宠。当前支持带合成器的 X11/XWayland；不需要运行 Godot。角色素材从本地 YouZiPet 读取，不随本应用分发。
 
-## 预编译版 0.1.2：安装和升级
+## 预编译版 0.1.3：安装和升级
 
-从 [GitHub Releases](https://github.com/silicon0725-dev/YouZiPet_NES/releases/tag/v0.1.2) 下载 `youzipet-linux-0.1.2-x86_64.tar.gz` 和 `SHA256SUMS`。适用于 x86-64、glibc ≥ 2.35，需 X11/XWayland 合成器、X11/Xext/Xrender 运行库、Vulkan 驱动、Python 3.10+、Pillow ≥ 9.1 和 PyGObject/GTK 3。包内含 wgpu-native 29.0.1.1、Lucide 图标及许可，不含角色素材、用户数据或原版音乐。使用你有权使用的本地 YouziPet 目录，需含 `data/character_catalog.json` 与 `assets/parts/`。
+从 [GitHub Releases](https://github.com/silicon0725-dev/YouZiPet_NES/releases/tag/v0.1.3) 下载 `youzipet-linux-0.1.3-x86_64.tar.gz` 和 `SHA256SUMS`。适用于 x86-64、glibc ≥ 2.35，需 X11/XWayland 合成器、X11/Xext/Xrender 运行库、Vulkan 驱动、Python 3.10+、Pillow ≥ 9.1 和 PyGObject/GTK 3。包内含 wgpu-native 29.0.1.1、Lucide 图标及许可，不含角色素材、用户数据或原版音乐。使用你有权使用的本地 YouziPet 目录，需含 `data/character_catalog.json` 与 `assets/parts/`。
 
 在下载目录执行（最后一个参数改成实际素材路径）：
 
 ```sh
 sha256sum -c SHA256SUMS
-tar xzf youzipet-linux-0.1.2-x86_64.tar.gz
-cd youzipet-linux-0.1.2-x86_64
+tar xzf youzipet-linux-0.1.3-x86_64.tar.gz
+cd youzipet-linux-0.1.3-x86_64
 ./install.sh /absolute/path/YouziPet
 "${XDG_DATA_HOME:-$HOME/.local/share}/nes-youzipet/start"
 ```
@@ -50,7 +52,7 @@ NES_RENDER_WGPU_LIB=/absolute/path/libwgpu_native.so \
 
 窗口标题为 `YouZiPet Linux`；默认采用原版呼吸待机。可在启动命令前设置 `YOUZIPET_IDLE=home` 选择 Android 首页摆动和招手动作（每 14 秒的最后 5 秒招手，按动画时间计）。该选项不改变舞步列表，站立和关闭摆动仍优先于待机。按住头部左右来回摸：短按会增加好感并触发轻微弹跳，累计横向移动超过原版 110 像素阈值会触发一次满足反馈和爱心，松开时显示满足或继续抚摸提示；按住身体可拖动窗口，角色会随加速度摆动四肢，松手后逐渐回稳。
 
-工具栏的 `衣/喂/舞/站/X` 分别用于换装、喂食、循环切换 22 种舞步、站立和保存退出；没有兼容中文字体时显示 `W/F/D/I/X`。面捕入口暂时隐藏。
+工具栏的 `衣/喂/舞/站` 分别用于换装、喂食、循环切换 22 种舞步、站立。可通过窗口关闭按钮或托盘退出；没有兼容中文字体时显示 `W/F/D/I`。面捕入口暂时隐藏。
 
 可选的工具栏像素回归需要 PyGObject 和 GDK X11。构建 Release 并设置好 `NES_RENDER_WGPU_LIB` 后，在仓库根目录运行：
 
@@ -58,7 +60,7 @@ NES_RENDER_WGPU_LIB=/absolute/path/libwgpu_native.so \
 GDK_BACKEND=x11 /usr/bin/python3 youzipet-linux/bench_wardrobe.py --pet --startup-only --check-toolbar --runs 3 /path/to/YouziPet
 ```
 
-检查只读取本次测试桌宠窗口的 38 像素宽工具栏，不保存截图。五个按钮均须有可见亮色笔画，且笔画水平包围盒中心与按钮中心相差不超过 2 像素。这项检查不能识别文字内容或判断是否显示了替代字形。
+检查只读取本次测试桌宠窗口的 38 像素宽工具栏，不保存截图。四个按钮均须有可见亮色笔画，且笔画水平包围盒中心与按钮中心相差不超过 2 像素。这项检查不能识别文字内容或判断是否显示了替代字形。
 
 首次自动眨眼等待 3.5 秒，之后每次等待 2.4–6.0 秒，以本地 `u141_closed` 图层闭眼 0.14 秒。松开身体时会显示原版 `l53` 惊讶眼与 `l57` 委屈嘴约 1 秒，结束后切回当前表情。喂食和摸头的开心反馈会同时显示笑眼与张嘴图层；喂食、摸头和拖放也会显示不同力度的压缩回弹，喂食与摸头会显示上浮淡出的粉色爱心。尾巴图层会按原版头发滞后角度绕身体根部摆动；抬臂超过 55° 时袖子、衣物、装饰和手部会进入原版高层级，放下手臂后恢复搭配自身的静态顺序。当前保留系统窗口装饰作为备用退出入口。这里只提供 X11/XWayland 版本，不是原生 Wayland 版本。
 
@@ -86,7 +88,7 @@ NES 将搭配另存到 `${XDG_CONFIG_HOME:-$HOME/.config}/nes-youzipet/appearanc
 
 重新安装后，可在应用菜单搜索 **YouZiPet Wardrobe**（简体中文环境下为 **YouZiPet 换装**）。
 
-从桌宠的「衣」按钮打开换装后，右上角的「夜间／日间」选择会保留到桌宠退出。预热和普通打开共用这一选择。重启桌宠或从应用菜单独立打开换装时，默认使用日间主题。切换主题不会修改装扮或触发重载。
+从桌宠的「衣」按钮打开换装后，「设置」中的「夜间／日间」选择会保留到桌宠退出。预热和普通打开共用这一选择。重启桌宠或从应用菜单独立打开换装时，默认使用日间主题。切换主题不会修改装扮或触发重载。
 
 需要 Python GTK 3 绑定（Debian/Ubuntu：`python3-gi gir1.2-gtk-3.0`）和 Pillow，不需要 GPU 动态库或启动桌宠。任选一种方式打开：
 
@@ -128,7 +130,7 @@ python3 youzipet-linux/launch.py /absolute/path/YouziPet --wardrobe
 
 本机一次串行 XWayland 测量，每种情况观察约五秒。普通呼吸提交 189 帧、进程 CPU 时间 540 毫秒；关闭摆动、保留眨眼为 3 帧、30 毫秒；同时关闭眨眼为 2 帧、30 毫秒。关闭摆动后投喂为 55 帧、190 毫秒，省电投喂为 23 帧、110 毫秒，跳舞仍持续刷新。帧数包含启动提交，CPU 时间只统计首帧后的观察期，不包含 GPU 或合成器 CPU，也不能直接换算为耗电或跨设备性能保证。
 
-可运行隔离基准复查。它只读取本地原画，在临时目录生成图层和存档，直接驱动自建窗口及现有设置通道，不启动托盘。五按钮版本默认运行七项测试：呼吸、首页招手待机、关闭摆动、同时关闭摆动和眨眼、投喂、跳舞、省电投喂。投喂检查临时好感度存档；输出中的 `dialogue_font` 记录主字体路径或位图回退。追加 `--replay-animation` 可单独验证动画控制：暂停状态下连续点击「舞」，核对成功提交帧的舞步标识、帧号与冻结时钟，走完 22 种舞步后回到起点。输出中的 `presented_cycle` 记录顺序，不代表逐帧姿态或像素与 Android 完全一致。面捕入口隐藏期间不运行面捕测试，`--replay-face` 会明确提示不可用。
+可运行隔离基准复查。它只读取本地原画，在临时目录生成图层和存档，直接驱动自建窗口及现有设置通道，不启动托盘。默认运行七项测试：呼吸、首页招手待机、关闭摆动、同时关闭摆动和眨眼、投喂、跳舞、省电投喂。投喂检查临时好感度存档；输出中的 `dialogue_font` 记录主字体路径或位图回退。追加 `--replay-animation` 可单独验证动画控制：暂停状态下连续点击「舞」，核对成功提交帧的舞步标识、帧号与冻结时钟，走完 22 种舞步后回到起点。输出中的 `presented_cycle` 记录顺序，不代表逐帧姿态或像素与 Android 完全一致。面捕入口隐藏期间不运行面捕测试，`--replay-face` 会明确提示不可用。
 
 ```sh
 NES_RENDER_WGPU_LIB=/absolute/path/libwgpu_native.so \

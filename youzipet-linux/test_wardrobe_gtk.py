@@ -55,6 +55,20 @@ class WardrobeWindowTest(unittest.TestCase):
         def check(c, commit, widgets):
             tools = c['wardrobe-create'].get_popup()
             menus = [tools, c['wardrobe-layer-drag'].get_popover()]
+            for name, expected in (('wardrobe-settings', 3), ('wardrobe-more', 7)):
+                popover = c[name].get_popover()
+                popover.popup()
+                while Gtk.events_pending():
+                    Gtk.main_iteration_do(False)
+                panel, = popover.get_children()
+                visible = [child for child in panel.get_children() if child.get_visible()]
+                self.assertEqual(len(visible), expected, name)
+                self.assertGreater(panel.get_allocated_width(), 0, name)
+                popover.popdown()
+            scroll_style = c['wardrobe-parts-scroll'].get_style_context()
+            self.assertEqual(
+                scroll_style.get_property('background-color', Gtk.StateFlags.NORMAL).to_string(),
+                'rgb(248,248,240)')
             combos = [w for w in widgets if 'island-combo' in w.get_style_context().list_classes()]
             dialogs = []
             for entry in tools.get_children():

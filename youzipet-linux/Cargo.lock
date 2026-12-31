@@ -15,7 +15,7 @@ dependencies = [
 
 [[package]]
 name = "youzipet-linux"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "nes-render-api",
  "nes-render-wgpu",
