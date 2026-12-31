@@ -117,8 +117,7 @@ def measure(root, warm_ms, *, pet=False, pet_pipe=None):
 
 
 # Mirror the centered toolbar in pet_button_position (380 x 280 client).
-PET_ACTIONS = ('wardrobe', 'feed', 'dance', 'stand', 'quit')
-QUIT_BUTTON = PET_ACTIONS.index('quit')
+PET_ACTIONS = ('wardrobe', 'feed', 'dance', 'stand')
 
 
 def button_center_y(index):
@@ -155,6 +154,42 @@ def press_button(xid, index):
         button.x, button.y, button.button, button.same_screen = 353, center_y, 1, 1
         if not x.XSendEvent(display, xid, 0, 1 << 2, c.byref(event)):
             raise RuntimeError('cannot send pet button press')
+    finally:
+        x.XCloseDisplay(display)
+
+
+def close_pet_window(xid):
+    """Send the standard X11 WM_DELETE_WINDOW protocol to the pet client."""
+    import ctypes as c
+
+    class ClientMessage(c.Structure):
+        _fields_ = [('type', c.c_int), ('serial', c.c_ulong), ('send', c.c_int),
+                    ('display', c.c_void_p), ('window', c.c_ulong),
+                    ('message_type', c.c_ulong), ('format', c.c_int),
+                    ('data', c.c_long * 5)]
+
+    x = c.CDLL('libX11.so.6')
+    x.XOpenDisplay.restype = c.c_void_p
+    x.XInternAtom.argtypes = [c.c_void_p, c.c_char_p, c.c_int]
+    x.XInternAtom.restype = c.c_ulong
+    x.XSendEvent.argtypes = [c.c_void_p, c.c_ulong, c.c_int, c.c_long, c.c_void_p]
+    x.XFlush.argtypes = [c.c_void_p]
+    x.XCloseDisplay.argtypes = [c.c_void_p]
+    display = x.XOpenDisplay(None)
+    if not display:
+        raise RuntimeError('no X11 display')
+    try:
+        event = (c.c_long * 24)()
+        message = ClientMessage.from_buffer(event)
+        message.type = 33  # ClientMessage
+        message.display = display
+        message.window = xid
+        message.message_type = x.XInternAtom(display, b'WM_PROTOCOLS', 0)
+        message.format = 32
+        message.data[0] = x.XInternAtom(display, b'WM_DELETE_WINDOW', 0)
+        if not x.XSendEvent(display, xid, 0, 0, c.byref(event)):
+            raise RuntimeError('cannot send pet window close')
+        x.XFlush(display)
     finally:
         x.XCloseDisplay(display)
 
@@ -253,7 +288,7 @@ def benchmark_pet(root, runs, warm_ms, *, startup_only=False, check_toolbar=Fals
                             if check_toolbar:
                                 verify_toolbar(xid)
                             if startup_only:
-                                press_button(xid, QUIT_BUTTON)
+                                close_pet_window(xid)
                                 if pet.wait(timeout=5) != 0:
                                     raise RuntimeError('pet failed on startup benchmark exit')
                                 break
@@ -266,7 +301,7 @@ def benchmark_pet(root, runs, warm_ms, *, startup_only=False, check_toolbar=Fals
                         if match := re.search(r'wardrobe (\w+) ns=(\d+)', line):
                             stamps[match[1]] = int(match[2])
                             if match[1] == 'presented':
-                                press_button(xid, QUIT_BUTTON)
+                                close_pet_window(xid)
                                 if pet.wait(timeout=5) != 0:
                                     raise RuntimeError('pet failed on exit')
                                 break
@@ -326,7 +361,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--pet', action='store_true', help='exercise the release binary on X11')
     parser.add_argument('--check-toolbar', action='store_true',
-                        help='verify all five button glyphs and their horizontal alignment on X11')
+                        help='verify all four button glyphs and their horizontal alignment on X11')
     parser.add_argument('--startup-only', action='store_true',
                         help='measure child start to first present return, then exit without opening GTK')
     parser.add_argument('checkout', type=Path)

@@ -8,28 +8,28 @@
 
 衣橱及音乐与音效、Meme、部件编辑工具采用统一的可滚动下拉菜单。少量选项按内容收缩，长列表默认最高 320px，并受当前显示器工作区高度的 45% 限制；支持明暗主题、选中标记和键盘选择。修复旧菜单的黑条、过高弹窗、大块空白与过窄文字显示。
 
-本次验证通过 174 项衣橱、创作工具、语言和托盘等测试，真实素材换装保存的 39 个图层及元数据一致。菜单更新目前位于源码中，以下 0.1.1 R2 下载包保持原样。
+0.1.2 将桌宠工具栏精简为衣橱、投喂、跳舞和站立。衣橱的导入、导出、清空和创作工具移至「更多操作」，主题和语言移至「设置」。
 
-**语言 / 言語 / Language**：在衣橱顶部选择简体中文、日本語或 English，退出并重新启动桌宠后生效。默认简体中文。语言设置与装扮分开保存；素材名称和用户预设名称保留原文。可用环境变量 `YOUZIPET_LANG=zh|ja|en` 临时覆盖启动语言。当前仅支持内置语言，尚无外部语言包导入功能。
+**语言 / 言語 / Language**：在衣橱顶部的「设置」中选择简体中文、日本語或 English，退出并重新启动桌宠后生效。默认简体中文。语言设置与装扮分开保存；素材名称和用户预设名称保留原文。可用环境变量 `YOUZIPET_LANG=zh|ja|en` 临时覆盖启动语言。当前仅支持内置语言，尚无外部语言包导入功能。
 
 维护翻译：衣橱使用中文原文作键，托盘键以 `tray:` 开头。桌宠按钮、提示与对话使用 `zh.json`、`ja.json`、`en.json` 中的 `pet:` 键。在本目录修改桌宠词条后运行 `python3 generate_locale.py`，将生成的 `src/pet_text.rs` 一并保留并重新编译。普通 Cargo 构建无需运行 Python。
 
 [已实现功能与操作指南](FEATURES.md) · [Android 移植进度](../docs/ANDROID-PORTING-MATRIX.md)
 
-**衣橱 → 创作工具**：支持八步旋律与 WAV 编辑、表情 PNG/GIF 导出，以及按原版模板登记多分片自定义 PNG。音频试听需要 `gst-play-1.0` 或 `aplay`。详见[操作指南](FEATURES.md)。
+**衣橱 → 更多操作 → 创作工具**：支持八步旋律与 WAV 编辑、表情 PNG/GIF 导出，以及按原版模板登记多分片自定义 PNG。音频试听需要 `gst-play-1.0` 或 `aplay`。详见[操作指南](FEATURES.md)。
 
 基于 NES 的 Linux 桌宠。当前支持带合成器的 X11/XWayland；不需要运行 Godot。角色素材从本地 YouZiPet 读取，不随本应用分发。
 
-## 预编译版 0.1.1：安装和升级
+## 预编译版 0.1.2：安装和升级
 
-从 [GitHub Releases](https://github.com/silicon0725-dev/NES-/releases/tag/youzipet-linux-v0.1.1-r2) 下载 `youzipet-linux-0.1.1-x86_64.tar.gz` 和 `SHA256SUMS`。适用于 x86-64、glibc ≥ 2.35，需 X11/XWayland 合成器、X11/Xext/Xrender 运行库、Vulkan 驱动、Python 3.10+、Pillow ≥ 9.1 和 PyGObject/GTK 3。包内含 wgpu-native 29.0.1.1、Lucide 图标及许可，不含角色素材、用户数据或原版音乐。使用你有权使用的本地 YouziPet 目录，需含 `data/character_catalog.json` 与 `assets/parts/`。
+从 [GitHub Releases](https://github.com/silicon0725-dev/YouZiPet_NES/releases/tag/v0.1.2) 下载 `youzipet-linux-0.1.2-x86_64.tar.gz` 和 `SHA256SUMS`。适用于 x86-64、glibc ≥ 2.35，需 X11/XWayland 合成器、X11/Xext/Xrender 运行库、Vulkan 驱动、Python 3.10+、Pillow ≥ 9.1 和 PyGObject/GTK 3。包内含 wgpu-native 29.0.1.1、Lucide 图标及许可，不含角色素材、用户数据或原版音乐。使用你有权使用的本地 YouziPet 目录，需含 `data/character_catalog.json` 与 `assets/parts/`。
 
 在下载目录执行（最后一个参数改成实际素材路径）：
 
 ```sh
 sha256sum -c SHA256SUMS
-tar xzf youzipet-linux-0.1.1-x86_64.tar.gz
-cd youzipet-linux-0.1.1-x86_64
+tar xzf youzipet-linux-0.1.2-x86_64.tar.gz
+cd youzipet-linux-0.1.2-x86_64
 ./install.sh /absolute/path/YouziPet
 "${XDG_DATA_HOME:-$HOME/.local/share}/nes-youzipet/start"
 ```

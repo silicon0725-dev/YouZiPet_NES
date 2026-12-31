@@ -1,9 +1,19 @@
 //! Transparent desktop pet shared by the Linux application and NES preview.
 
 #[cfg(target_os = "linux")]
-const PET_BUTTONS: [&str; 5] = crate::brain::locale::EN.buttons;
+const PET_BUTTONS: [&str; 4] = [
+    crate::brain::locale::EN.buttons[0],
+    crate::brain::locale::EN.buttons[1],
+    crate::brain::locale::EN.buttons[2],
+    crate::brain::locale::EN.buttons[3],
+];
 #[cfg(target_os = "linux")]
-const TIPS_ASCII: [&str; PET_BUTTONS.len()] = crate::brain::locale::EN.tips;
+const TIPS_ASCII: [&str; PET_BUTTONS.len()] = [
+    crate::brain::locale::EN.tips[0],
+    crate::brain::locale::EN.tips[1],
+    crate::brain::locale::EN.tips[2],
+    crate::brain::locale::EN.tips[3],
+];
 #[cfg(target_os = "linux")]
 const TIP_FONT_SIZE: f32 = 13.0;
 #[cfg(target_os = "linux")]
@@ -4393,10 +4403,10 @@ pub fn run(app: bool) -> Result<(), Box<dyn std::error::Error>> {
         heart_items.push(sprite(1032 + index, 16, 16, 2000, heart_pixels())?);
     }
     let mut button_items = Vec::new();
-    let button_text = if app && dialogue_font.is_some() {
-        ui.buttons
+    let button_text: &[&str] = if app && dialogue_font.is_some() {
+        &ui.buttons[..PET_BUTTONS.len()]
     } else {
-        PET_BUTTONS
+        &PET_BUTTONS
     };
     let mut button_labels = Vec::new();
     for index in 0..PET_BUTTONS.len() {

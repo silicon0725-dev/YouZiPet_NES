@@ -199,7 +199,9 @@ class WardrobeWindowTest(unittest.TestCase):
                     self.fail(f'GTK timeout: {action}, {len(actions)} remaining, window {tuple(window.get_size())}')
                 widgets = list(window.get_child().get_children())
                 for widget in widgets:
-                    if isinstance(widget, (Gtk.Box, Gtk.ScrolledWindow, Gtk.Viewport, Gtk.Expander)):
+                    if isinstance(widget, Gtk.MenuButton) and widget.get_popover() is not None:
+                        widgets.append(widget.get_popover())
+                    if isinstance(widget, Gtk.Container):
                         widgets.extend(widget.get_children())
                 commit = next(w for w in widgets if w.get_style_context().has_class('commit'))
                 save = next(w for w in widgets if w.get_name() == 'wardrobe-save-default')
